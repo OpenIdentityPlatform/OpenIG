@@ -48,9 +48,41 @@ RUN apt-get update \
     && rm -f /usr/bin/pebble \
     && sed -i '/<\/Host>/i \ \ \ \ <Valve className=\"org.apache.catalina.valves.RemoteIpValve\" httpServerPort=\"8080\" httpsServerPort=\"443\" />' $CATALINA_HOME/conf/server.xml
 
+# Keep the health check on loopback and require explicit proxy trust in HTTPS mode.
+RUN <<'EOF'
+set -eu
+cd "$CATALINA_HOME/conf"
+sed -f - server.xml > server-https.xml <<'SED'
+/VersionLoggerListener/a\
+  <Listener className="org.apache.catalina.security.TLSCertificateReloadListener" />
+/<Connector port="8080"/s/port="8080"/port="8080" address="127.0.0.1"/
+s/valves\.RemoteIpValve"/& internalProxies=""/
+/<Service name="Catalina">/a\
+    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" \
+               sslImplementationName="org.apache.tomcat.util.net.jsse.JSSEImplementation" \
+               SSLEnabled="true">\
+        <SSLHostConfig>\
+            <Certificate certificateFile="/run/openig-tls/tls.crt" \
+                         certificateKeyFile="/run/openig-tls/tls.key" />\
+        </SSLHostConfig>\
+    </Connector>
+SED
+grep -Fq 'TLSCertificateReloadListener"' server-https.xml
+grep -Fq 'certificateFile="/run/openig-tls/tls.crt"' server-https.xml
+grep -Fq 'port="8080" address="127.0.0.1"' server-https.xml
+grep -Fq 'RemoteIpValve" internalProxies=""' server-https.xml
+
+cat > "$CATALINA_HOME/bin/openig-https.sh" <<'SH'
+#!/bin/sh
+export CATALINA_OPTS="${CATALINA_OPTS:-} -Dorg.apache.catalina.startup.EXIT_ON_INIT_FAILURE=true"
+exec "$CATALINA_HOME/bin/catalina.sh" run -config conf/server-https.xml "$@"
+SH
+chmod 0755 "$CATALINA_HOME/bin/openig-https.sh"
+EOF
+
 USER $OPENIG_USER
 
-EXPOSE 8080/tcp
+EXPOSE 8080/tcp 8443/tcp
 
 HEALTHCHECK --interval=30s --timeout=30s --start-period=1s --retries=3 CMD curl -v -L --fail http://localhost:8080/openig/ || exit 1
  
