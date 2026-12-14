@@ -28,6 +28,7 @@ jobs:
   build-maven:
     runs-on: ${{ matrix.os }}
     strategy:
+      max-parallel: 4
       matrix:
         os: [ 'ubuntu-latest' ]
         java: [ '11', '17', '21', '25', '27' ]
@@ -55,7 +56,11 @@ jobs:
          restore-keys: ${{ runner.os }}-m2-repository
     - name: Build with Maven
       env:
-        MAVEN_OPTS: -Dhttps.protocols=TLSv1.2 -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 -Dmaven.wagon.http.retryHandler.requestSentEnabled=true -Dmaven.wagon.http.retryHandler.count=10
+        MAVEN_OPTS: >-
+          -Dhttps.protocols=TLSv1.2
+          -Daether.connector.http.retryHandler.count=5
+          -Daether.connector.http.retryHandler.interval=10000
+          -Daether.connector.http.retryHandler.intervalMax=120000
       run: mvn --batch-mode --errors --update-snapshots verify --file pom.xml
     - name: Check How-To documentation links
       if: matrix.os == 'ubuntu-latest' && matrix.java == '11'
