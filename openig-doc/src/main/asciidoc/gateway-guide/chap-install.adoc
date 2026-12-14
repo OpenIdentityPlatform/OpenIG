@@ -577,10 +577,9 @@ This references the `TrustManager`.
 Recall that you must configure this when your server certificates are not trusted out of the box.
 
 "hostnameVerifier"::
-This defines how the `ClientHandler` verifies host names in server certificates.
-
+Set `hostnameVerifier` to `STRICT` to verify the upstream host name or IP address against the server certificate. If you omit this setting, `ClientHandler` uses the default from the bundled Commons HTTP framework.
 +
-The default value, `ALLOW_ALL`, skips hostname verification. Set `STRICT` and use an upstream hostname present in the server certificate.
+Before upgrading to a Commons release that defaults to `STRICT`, check each upstream HTTPS URL. If the certificate does not cover the host name or IP address in the URL, update the URL or reissue the certificate with the correct subject alternative name.
 
 "keyManager"::
 This references the optional `KeyManager`.

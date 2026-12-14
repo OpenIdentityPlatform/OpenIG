@@ -129,7 +129,7 @@ When all the configuration settings for the type are optional, the config field 
 
 * Filters, handlers, and other objects whose configuration settings are defined by strings, integers, or booleans, can alternatively be defined by expressions that match the expected type.
 
-The configuration can specify additional objects as well. For example, you can configure a __ClientHandler__ object that OpenIG uses to connect to servers. The following ClientHandler configuration uses defaults for all settings, except __hostnameVerifier__, which it configures to verify host names in SSL certificates:
+OpenIG uses a `ClientHandler` to connect to upstream servers. This example explicitly enables hostname verification for HTTPS connections.
 
 [source, json]
 ----
