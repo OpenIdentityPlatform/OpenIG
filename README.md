@@ -16,6 +16,7 @@ OpenIG is an independent policy enforcement point that reduces the proliferation
 * Extend SSO to any Application
 * Federate Enabling Applications
 * Implement Standards Based Policy Enforcement
+<a href="https://opencollective.com/OpenIG/tiers" target="_blank"><img src="https://opencollective.com/OpenIG/sponsors.svg?width=890"></a>
 
 ### How it Works
 OpenIG is essentially a Java-based reverse proxy which runs as a web application. All HTTP traffic to each protected application is routed through OpenIG, enabling close inspection, transformation and filtering of each request. You can create new filters and handlers to modify the HTTP requests on their way through OpenIG, providing the ability to recognize login pages, submit login forms, transform or filter content, and even function as a Federation endpoint for the application. All these features are possible without making any changes to the application's deployment container or the application itself.
@@ -81,11 +82,4 @@ Thank you to all our backers! [Become a backer 🙏](https://opencollective.com/
 
 <a href="https://opencollective.com/OpenIG/tiers" target="_blank">
  <img src="https://opencollective.com/OpenIG/backers.svg?width=890">
-</a>
-
-## Sponsors
-Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [Become a sponsor ❤️](https://opencollective.com/OpenIG/tiers)
-
-<a href="https://opencollective.com/OpenIG/tiers" target="_blank">
- <img src="https://opencollective.com/OpenIG/sponsors.svg?width=890">
 </a>
