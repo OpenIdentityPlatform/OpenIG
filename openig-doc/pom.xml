@@ -326,6 +326,8 @@
                 </goals>
                 <configuration>
                   <documents>
+                    <document>getting-started</document>
+                    <document>release-notes</document>
                     <document>how-to</document>
                     <document>gateway-guide</document>
                      <document>reference</document>
