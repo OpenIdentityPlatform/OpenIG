@@ -54,6 +54,11 @@ jobs:
          path: ~/.m2/repository
          key: ${{ runner.os }}-m2-repository-${{ hashFiles('**/pom.xml') }}
          restore-keys: ${{ runner.os }}-m2-repository
+    - name: Cache Apache Tomcat distribution
+      uses: actions/cache@v6
+      with:
+        path: ~/.m2/openig-tomcat
+        key: ${{ runner.os }}-tomcat-${{ matrix.java == '11' && '10' || '11' }}-${{ hashFiles('openig-war/pom.xml') }}
     - name: Build with Maven
       env:
         MAVEN_OPTS: >-

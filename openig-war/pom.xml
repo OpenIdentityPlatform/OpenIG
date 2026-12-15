@@ -30,7 +30,8 @@
   <properties>
     <!-- If the binary-licensing profile is activated, we need the ForgeRock license there -->
     <forgerock.license.output.dir>${project.build.directory}/${project.build.finalName}/WEB-INF/legal-notices</forgerock.license.output.dir>
-    <maven.cargo.containerId>tomcat10x</maven.cargo.containerId>
+    <tomcat.major>10</tomcat.major>
+    <tomcat.version>10.1.63</tomcat.version>
     <test.config.path>${basedir}/target/config</test.config.path>
   </properties>
 
@@ -252,9 +253,12 @@
 					</manifest>
 				</archive>
 				<container>
-                    <containerId>${maven.cargo.containerId}</containerId>
-					<type>embedded</type>
-					<!-- 	                    <zipUrlInstaller><url>https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/8.5.50/tomcat-8.5.50.zip</url></zipUrlInstaller> -->
+					<containerId>tomcat${tomcat.major}x</containerId>
+					<type>installed</type>
+					<zipUrlInstaller>
+						<url>https://archive.apache.org/dist/tomcat/tomcat-${tomcat.major}/v${tomcat.version}/bin/apache-tomcat-${tomcat.version}.zip</url>
+						<downloadDir>${user.home}/.m2/openig-tomcat</downloadDir>
+					</zipUrlInstaller>
 					<systemProperties>
 						<file.encoding>UTF-8</file.encoding>
 						<logback.configurationFile>${basedir}/src/test/resources/logback-test.xml</logback.configurationFile>
@@ -292,7 +296,8 @@
             <jdk>[17,)</jdk>
         </activation>
         <properties>
-            <maven.cargo.containerId>tomcat11x</maven.cargo.containerId>
+            <tomcat.major>11</tomcat.major>
+            <tomcat.version>11.0.30</tomcat.version>
         </properties>
     </profile>
   </profiles>
