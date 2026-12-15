@@ -178,6 +178,7 @@
      	<plugin>
 			<groupId>org.openidentityplatform.commons</groupId>
 			<artifactId>maven-external-dependency-plugin</artifactId>
+			<version>3.2.3</version>
 			<inherited>false</inherited>
 			<configuration>
 				<stagingDirectory>

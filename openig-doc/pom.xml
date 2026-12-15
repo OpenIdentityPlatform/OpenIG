@@ -315,6 +315,7 @@
           <plugin>
             <groupId>org.openidentityplatform.commons</groupId>
             <artifactId>doc-maven-plugin</artifactId>
+            <version>3.2.3</version>
             <executions>
               <execution>
                 <id>build-man-pages-asciidoc</id>
