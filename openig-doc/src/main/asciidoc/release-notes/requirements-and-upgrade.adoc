@@ -16,8 +16,14 @@ Copyright 2026 3A Systems, LLC.
 
 :table-caption!:
 
+ifndef::env-site[]
 [#release-requirements]
+endif::env-site[]
 == Requirements and Upgrade Considerations
+
+ifdef::env-site[]
+anchor:release-requirements[]
+endif::env-site[]
 
 === Choose a Runtime
 
@@ -40,7 +46,7 @@ The 6.x line uses Jakarta EE 9 APIs. If you run OpenIG 5.x on Java 8 or Tomcat 9
 === Rehearse the Upgrade
 
 . Record the current Java and container versions and keep the previous WAR or image tag. Back up the OpenIG base directory, external scripts, keys, and container settings, including any JNDI resources.
-. Deploy 6.2.0 in a separate instance. Set `OPENIG_BASE` to a copy of the base directory. Check that the runtime user can read the configuration and that startup logs show the expected routes.
+. Deploy 6.2.0 in a separate instance. Set `OPENIG_BASE` to a copy of the base directory. The JVM option `-Dopenig.base` overrides `OPENIG_BASE`, so point it to the copy or remove it. Check that the runtime user can read the configuration. In the startup log, verify that `OpenIG base directory` shows the copy and that the expected routes load.
 . Test representative requests against both versions. Compare status codes, redirects, headers, and response bodies. Check the order of overlapping routes and the response to an unmatched path. See xref:../gateway-guide/chap-routing.adoc#chap-routing[Configuring Routes].
 . If you use Studio, check the IDs of routes you edit. For custom filters and handlers, check the logs for class loading errors. Exercise any WebSocket or message broker integrations in the test instance.
 . Switch traffic only after these checks pass. To roll back, route traffic to the previous instance with its original configuration.

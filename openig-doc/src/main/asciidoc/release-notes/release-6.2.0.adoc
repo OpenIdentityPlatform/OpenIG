@@ -36,6 +36,6 @@ For product-specific notices, check the link:https://github.com/OpenIdentityPlat
 
 === Distributions
 
-* link:https://github.com/OpenIdentityPlatform/OpenIG/releases/download/6.2.0/OpenIG-6.2.0.war[OpenIG-6.2.0.war] runs in a Jakarta servlet container. See xref:requirements-and-upgrade.adoc[Requirements and Upgrade Considerations] before replacing an existing deployment.
+* link:https://github.com/OpenIdentityPlatform/OpenIG/releases/download/6.2.0/OpenIG-6.2.0.war[OpenIG-6.2.0.war] runs in a Jakarta servlet container. See xref:requirements-and-upgrade.adoc#release-requirements[Requirements and Upgrade Considerations] before replacing an existing deployment.
 * link:https://hub.docker.com/r/openidentityplatform/openig/tags?name=6.2.0[openidentityplatform/openig:6.2.0] includes the gateway and its container. Try it with the xref:../getting-started/first-route.adoc[Docker tutorial].
 * The link:https://github.com/OpenIdentityPlatform/OpenIG/releases/download/6.2.0/Dockerfile[Dockerfile] accepts the build argument `VERSION=6.2.0`. Set it explicitly to select this WAR when building your own image.
