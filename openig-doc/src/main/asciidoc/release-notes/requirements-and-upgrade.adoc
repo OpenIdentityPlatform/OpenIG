@@ -1,0 +1,48 @@
+////
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
+
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
+
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
+
+Copyright 2026 3A Systems, LLC.
+////
+
+:table-caption!:
+
+[#release-requirements]
+== Requirements and Upgrade Considerations
+
+=== Choose a Runtime
+
+OpenIG 6.2.0 targets Java 11. Choose a JDK that also meets the container's minimum version. The xref:../gateway-guide/chap-install.adoc#configure-container[Gateway Guide] describes these deployment options.
+
+[cols="2,2,3",options="header"]
+|===
+|Container |JDK choices |Root web application
+|Tomcat 10.1 |11, 17, 21, 25 |Deploy as `ROOT.war`.
+|Tomcat 11 |17, 21, 25 |Deploy as `ROOT.war`.
+|Jetty 12 |17, 21, 25 |Deploy as `root.war` with `ee9-deploy` and `ee9-annotations`.
+|===
+
+For the Docker image, keep configuration under `/var/openig/config` and scripts under `/var/openig/scripts`. See xref:../how-to/how-to-persist-openig-configuration-between-restarts.adoc[How to Persist OpenIG Configuration Between Restarts].
+
+=== Moving from OpenIG 5.x
+
+The 6.x line uses Jakarta EE 9 APIs. If you run OpenIG 5.x on Java 8 or Tomcat 9, prepare a new runtime before deploying the 6.2.0 WAR. Check custom servlet filters, listeners, and libraries for dependencies on `javax.servlet`. Rebuild them against the matching `jakarta.servlet` API. See the link:https://tomcat.apache.org/migration-10.html[Tomcat migration guide] for the namespace change.
+
+=== Rehearse the Upgrade
+
+. Record the current Java and container versions and keep the previous WAR or image tag. Back up the OpenIG base directory, external scripts, keys, and container settings, including any JNDI resources.
+. Deploy 6.2.0 in a separate instance. Set `OPENIG_BASE` to a copy of the base directory. Check that the runtime user can read the configuration and that startup logs show the expected routes.
+. Test representative requests against both versions. Compare status codes, redirects, headers, and response bodies. Check the order of overlapping routes and the response to an unmatched path. See xref:../gateway-guide/chap-routing.adoc#chap-routing[Configuring Routes].
+. If you use Studio, check the IDs of routes you edit. For custom filters and handlers, check the logs for class loading errors. Exercise any WebSocket or message broker integrations in the test instance.
+. Switch traffic only after these checks pass. To roll back, route traffic to the previous instance with its original configuration.
+
+For known issues or to report a regression, see the link:https://github.com/OpenIdentityPlatform/OpenIG/issues[OpenIG issue tracker]. Include the OpenIG, Java, and container versions and a minimal example with sensitive data removed.

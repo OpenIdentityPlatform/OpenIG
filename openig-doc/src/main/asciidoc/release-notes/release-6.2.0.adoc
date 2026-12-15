@@ -1,0 +1,41 @@
+////
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
+
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
+
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
+
+Copyright 2026 3A Systems, LLC.
+////
+
+:table-caption!:
+
+[#release-6-2-0]
+== OpenIG 6.2.0
+
+OpenIG 6.2.0 was published on 28 October 2026. See the link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.2.0[release record] and the link:https://github.com/OpenIdentityPlatform/OpenIG/compare/6.1.1\...6.2.0[changes since 6.1.1].
+
+=== Changes for Gateway Operators
+
+* Studio now rejects commas in route IDs. When creating or editing a route in Studio, use lowercase letters, digits, and hyphens.
+* OpenIG closes WebSocket sessions when the upstream session is missing. If you proxy WebSocket connections, test how your clients reconnect after an upstream disconnect.
+* The container build applies Ubuntu package updates and removes the unused Pebble executable. The image runs Tomcat 11 on Java 25.
+* The WAR includes OpenAM libraries from 16.1.4, Apache HttpClient 5.6.5, and HttpCore 5.4.4. Check extensions that bundle their own copies of these libraries.
+
+=== Security Updates
+
+The WAR includes `at.yawk.lz4:lz4-java` 1.11.4, the first patched version of that artifact for link:https://github.com/advisories/GHSA-mcr4-qmvw-px4g[CVE-2026-106451]. The Bouncy Castle `jdk15to18` libraries used by the IBM MQ client move to 1.86. See the link:https://github.com/OpenIdentityPlatform/OpenIG/pull/190[dependency updates] for details.
+
+For product-specific notices, check the link:https://github.com/OpenIdentityPlatform/OpenIG/security/advisories[OpenIG security advisories]. Check the advisories for your Java runtime and servlet container separately when deploying the WAR.
+
+=== Distributions
+
+* link:https://github.com/OpenIdentityPlatform/OpenIG/releases/download/6.2.0/OpenIG-6.2.0.war[OpenIG-6.2.0.war] runs in a Jakarta servlet container. See xref:requirements-and-upgrade.adoc[Requirements and Upgrade Considerations] before replacing an existing deployment.
+* link:https://hub.docker.com/r/openidentityplatform/openig/tags?name=6.2.0[openidentityplatform/openig:6.2.0] includes the gateway and its container. Try it with the xref:../getting-started/first-route.adoc[Docker tutorial].
+* The link:https://github.com/OpenIdentityPlatform/OpenIG/releases/download/6.2.0/Dockerfile[Dockerfile] accepts the build argument `VERSION=6.2.0`. Set it explicitly to select this WAR when building your own image.

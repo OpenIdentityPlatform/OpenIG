@@ -27,7 +27,7 @@ ifdef::env-site[]
 anchor:chap-quickstart[]
 endif::env-site[]
 
-Run OpenIG on Jetty and proxy requests to a sample application. For Tomcat and other deployment options, see xref:chap-install.adoc#chap-install[Installation in Detail].
+Run OpenIG on Jetty and proxy requests to a sample application. For a first route in Docker without a sample application, see xref:../getting-started/first-route.adoc[Run Your First Route in Docker]. For Tomcat and other deployment options, see xref:chap-install.adoc#chap-install[Installation in Detail].
 
 [#before-you-quickstart]
 === Before You Begin

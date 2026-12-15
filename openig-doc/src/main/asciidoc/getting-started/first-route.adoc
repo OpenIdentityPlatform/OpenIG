@@ -1,0 +1,92 @@
+////
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
+
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
+
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
+
+Copyright 2026 3A Systems, LLC.
+////
+
+:table-caption!:
+
+[#first-route]
+== Run Your First Route in Docker
+
+A route tells OpenIG which requests to handle and what to do with them. In this example, a request to `/hello` returns a message directly from OpenIG. You need Docker, a shell, `curl`, and a free local port 8080. The image includes Java and Tomcat.
+
+=== Create a Route
+
+In an empty working directory, create a directory for the route.
+
+[source,shell]
+----
+mkdir -p config/routes
+----
+
+Save the following JSON as `config/routes/10-hello.json`.
+
+[source,json]
+----
+{
+  "name": "hello",
+  "condition": "${request.uri.path == '/hello'}",
+  "handler": {
+    "type": "StaticResponseHandler",
+    "config": {
+      "status": 200,
+      "headers": { "Content-Type": ["text/plain"] },
+      "entity": "Hello from OpenIG!"
+    }
+  }
+}
+----
+
+OpenIG's default configuration includes a xref:../reference/handlers-conf.adoc#Router[Router]. It reads the route file and checks the path of each request. When the path matches, the xref:../reference/handlers-conf.adoc#StaticResponseHandler[StaticResponseHandler] returns the status, headers, and body you specified.
+
+=== Start OpenIG
+
+Run this command from the directory that contains `config`. It mounts your configuration read-only and publishes the HTTP port on the loopback interface for local evaluation.
+
+[source,shell]
+----
+docker run --rm --name openig-hello \
+  -p 127.0.0.1:8080:8080 \
+  -v "$PWD/config:/var/openig/config:ro" \
+  openidentityplatform/openig:6.2.0
+----
+
+Leave the container running in the foreground. When Tomcat reports that the server has started, open a second terminal.
+
+=== Test the Route
+
+[source,shell]
+----
+curl -i http://127.0.0.1:8080/hello
+----
+
+Look for status `200` and the body `Hello from OpenIG!`. Now change the request path.
+
+[source,shell]
+----
+curl -i http://127.0.0.1:8080/hello/world
+----
+
+The second request returns `404`. The route matches only the exact path `/hello`, so the default handler responds to `/hello/world`.
+
+If both requests return `404`, check the file name, the directory you mounted, and the container log for JSON errors. The container user (UID 1001) needs permission to read the file and traverse the mounted directories.
+
+=== Stop the Container and Try a Proxy
+
+[source,shell]
+----
+docker stop openig-hello
+----
+
+Docker removes the container and frees port 8080. Your route stays in the working directory. To forward requests to an application, follow the xref:../gateway-guide/chap-quickstart.adoc#chap-quickstart[Jetty tutorial in the Gateway Guide]. It uses a separate configuration directory and a sample HTTP server.

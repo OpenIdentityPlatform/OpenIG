@@ -1,0 +1,70 @@
+////
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
+
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
+
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
+
+Copyright 2026 3A Systems, LLC.
+////
+
+:table-caption!:
+
+[#release-history]
+== Community Release History
+
+This list covers stable link:https://github.com/OpenIdentityPlatform/OpenIG/releases[GitHub releases] through 6.2.0. Dates are publication dates in UTC. Each version links to its release record. For older releases with brief records, the highlights also draw on changes between source tags.
+
+=== 6.x
+
+[cols="1,1,4",options="header"]
+|===
+|Release |Published (UTC) |Selected changes
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.2.0[6.2.0] |2026-10-28 |Studio route ID validation, WebSocket cleanup, and updated OpenAM and HTTP libraries.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.1.1[6.1.1] |2026-06-19 |OpenApiMockResponseHandler for mock APIs based on OpenAPI specifications.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.1.0[6.1.0] |2026-03-25 |JWT creation, OpenAPI validation, and filters for LLM and MCP traffic.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.0.2[6.0.2] |2026-02-05 |ESAPI initialization fix and updates to Kafka, Lodash, and OpenAM dependencies.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/6.0.1[6.0.1] |2025-11-12 |Java 11 baseline, Jakarta EE 9 APIs, and Java 25 in the Docker image.
+|===
+
+=== 5.1 to 5.4
+
+[cols="1,1,4",options="header"]
+|===
+|Release |Published (UTC) |Selected changes
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.4.0[5.4.0] |2025-07-18 |Docker directory permissions for the root group and jQuery 3.7.1.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.3.2[5.3.2] |2025-03-20 |ScriptableAccessTokenResolver, Java 24 support, and RemoteIpValve in Docker.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.3.1[5.3.1] |2024-11-27 |AsciiDoc guides published through Antora and PDF guides published to the wiki.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.3.0[5.3.0] |2024-09-09 |Java 22 build support, Java 21 in Docker, and published Javadoc.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.2.4[5.2.4] |2024-08-08 |Documentation publication and a RequireJS update.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.2.3[5.2.3] |2024-06-27 |Apple silicon build support with JDK 8 and updates to ZooKeeper and OpenAM.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.2.2[5.2.2] |2024-01-24 |WebSocket subprotocol negotiation with Sec-WebSocket-Protocol.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.2.1[5.2.1] |2023-11-01 |JDK 21 support and updates to Ivy and ZooKeeper.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.1.2[5.1.2] |2023-07-20 |Smaller Docker images and a WebSocket exception fix.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.1.1[5.1.1] |2023-02-21 |Cache size and lifetime settings for TokenTransformationFilter.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.1.0[5.1.0] |2022-12-20 |Kafka and IBM MQ integration, ICAP filtering, and additional rate limit headers.
+|===
+
+=== 5.0.x
+
+[cols="1,1,4",options="header"]
+|===
+|Release |Published (UTC) |Selected changes
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.11[5.0.11] |2021-06-21 |OpenAM 14.6.3 and updates to Lodash and Grunt.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.10[5.0.10] |2021-02-08 |DispatchHandler preserves query parameters defined in the base URI.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.9[5.0.9] |2020-09-15 |DispatchHandler includes the query string when changing the request URI.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.8[5.0.8] |2020-03-13 |Updates to UI dependencies and the OpenAM integration.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.7[5.0.7] |2019-07-30 |DispatchHandler supports changing the base URI path.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.6[5.0.6] |2019-02-09 |Updated the UI build dependency on Lodash to 4.17.11.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.5[5.0.5] |2019-02-05 |Updated the OpenAM submodule and added a wiki link to the README.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.4[5.0.4] |2018-10-10 |Updated Lodash and enabled long file paths for Windows builds.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.3[5.0.3] |2018-04-10 |Added a community link to the UI.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.2[5.0.2] |2018-03-16 |Added the Docker image.
+|link:https://github.com/OpenIdentityPlatform/OpenIG/releases/tag/5.0.1[5.0.1] |2018-03-13 |Community branding and build integration with OpenAM and OpenDJ.
+|===
