@@ -164,13 +164,12 @@ Default: `false`
 `"hostnameVerifier"`: __string, optional__::
 Controls hostname verification for outgoing TLS connections. Certificate trust is still checked by the configured or default trust manager.
 +
-Set this to one of the following values:
-
-* `ALLOW_ALL` skips hostname verification.
-* `STRICT` checks subject alternative names first and falls back to the certificate's common name (CN) when no DNS or IP subject alternative names are available. DNS wildcards match a single domain level. For example, `*.example.com` matches `www.example.com` but not `some.host.example.com`.
-
+If you omit this setting, `ClientHandler` uses the default from the bundled Commons HTTP framework. Commons 3.2.2 and 3.2.3 default to `ALLOW_ALL`. Commons releases with the hostname verification fix default to `STRICT` and log a warning when the handler is created with `ALLOW_ALL`.
 +
-Default: `ALLOW_ALL`
+You can set either value explicitly.
+
+* `STRICT` checks subject alternative names first and falls back to the certificate's common name (CN) when no DNS or IP subject alternative names are available. DNS wildcards match a single domain level. For example, `*.example.com` matches `www.example.com` but not `some.host.example.com`.
+* `ALLOW_ALL` skips hostname verification. A trusted certificate issued for a different host can be accepted.
 
 `"numberOfWorkers"`: __number, optional__::
 The number of worker threads dedicated to processing outgoing requests.

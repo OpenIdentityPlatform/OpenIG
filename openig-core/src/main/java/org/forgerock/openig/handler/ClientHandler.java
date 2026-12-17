@@ -14,6 +14,7 @@
  * Copyright 2009 Sun Microsystems Inc.
  * Portions Copyright 2010-2011 ApexIdentity Inc.
  * Portions Copyright 2011-2016 ForgeRock AS.
+ * Portions Copyright 2026 3A Systems, LLC.
  */
 
 package org.forgerock.openig.handler;
@@ -81,7 +82,7 @@ import org.slf4j.LoggerFactory;
  *       "connections": 64,
  *       "disableReuseConnection": true,
  *       "disableRetries": true,
- *       "hostnameVerifier": "ALLOW_ALL",
+ *       "hostnameVerifier": "STRICT",
  *       "sslContextAlgorithm": "TLS",
  *       "soTimeout": "10 seconds",
  *       "connectionTimeout": "10 seconds",
@@ -96,17 +97,13 @@ import org.slf4j.LoggerFactory;
  *   }
  * </pre>
  *
- * <strong>Note:</strong> This implementation does not verify hostnames for
- * outgoing SSL connections by default. This is because the gateway will usually access the
- * SSL endpoint using a raw IP address rather than a fully-qualified hostname.
- * <br>
- * It's possible to override this behavior using the {@literal hostnameVerifier} attribute (case is not important,
- * but unknown values will produce an error).
- * <br>
- * Accepted values are:
+ * If you omit {@code hostnameVerifier}, this handler uses the default from
+ * {@link HttpClientHandler#OPTION_HOSTNAME_VERIFIER} in the bundled Commons HTTP framework.
+ * Set {@code STRICT} explicitly to verify hostnames across Commons versions.
+ * Values are case-insensitive. Unknown values cause a configuration error.
  * <ul>
- *     <li>{@literal ALLOW_ALL} (the default)</li>
- *     <li>{@literal STRICT}</li>
+ *     <li>{@code STRICT} checks the host name or IP address in the HTTPS URL against the server certificate.</li>
+ *     <li>{@code ALLOW_ALL} skips this check and can accept a trusted certificate issued for another host.</li>
  * </ul>
  * <br>
  * The {@literal sslContextAlgorithm} optional attribute used to set the SSL Context Algorithm for SSL/TLS
