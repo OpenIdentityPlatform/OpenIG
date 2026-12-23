@@ -153,7 +153,7 @@
 	    <groupId>org.apache.kafka</groupId>
 	    <artifactId>kafka_2.13</artifactId>
 	    <!-- stay on 3.9.x: EmbeddedKafka runs the ZooKeeper-mode KafkaServer, removed in Kafka 4.0 -->
-	    <version>3.9.2</version>
+	    <version>4.2.2</version>
 	</dependency>
     <dependency>
       <groupId>org.apache.zookeeper</groupId>
